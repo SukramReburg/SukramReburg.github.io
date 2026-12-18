@@ -1,239 +1,112 @@
 ---
 layout: default
-title: Overview
-description: Quantitative research, machine learning, and finance-oriented project portfolio of Markus Gruber.
+title: Home
+description: Markus Gruber, quantitative credit risk analyst and Head of Algorithmic Trading at WUTIS. Selected research in systematic trading, portfolio optimisation and statistical learning.
 ---
-
-<section class="hero section-shell" id="hero">
-  <div class="hero__glow"></div>
-  <div class="hero__grid">
-    <div class="hero__content">
-      <div class="eyebrow reveal reveal-delay-1">Quantitative Methods · Machine Learning · Finance</div>
-      <h1 class="hero__title reveal reveal-delay-2">Building quantitative models, research-driven tools, and machine learning systems for high-stakes decisions.</h1>
-      <p class="hero__lede reveal reveal-delay-3">
-        This webpage, opposite to my other projects is severly vibe coded. It serves two purposes.
-        Giving you, the reader an overview of my projects and giving me, the creater of this page an idea
-        how far AI can bring me in a task (webpagedevelopment and graphic design) I have absolutely zero knowledge about.
-      </p>
-      <div class="hero__actions reveal reveal-delay-4">
-        <a class="button button--primary" href="#work">View Projects</a>
-        <a class="button button--ghost" href="#contact">Get in Touch</a>
-      </div>
-      <ul class="hero__markers reveal reveal-delay-5">
-        <li>TU Wien</li>
-        <li>Quantitative Analyst</li>
-        <li>R / Python</li>
-        <li>WUTIS</li>
-      </ul>
-    </div>
-
-    <div class="hero__visual reveal reveal-delay-4">
-      <div class="portrait-card">
-        <div class="portrait-card__panel"></div>
-        <img src="{{ '/assets/image/profile.jpg' | relative_url }}" alt="Portrait of Markus Gruber" class="portrait-card__image">
-        <div class="portrait-card__meta">
-          <span>Vienna</span>
-          <span>Credit Risk · ML</span>
-        </div>
-      </div>
-      <div class="signal-card">
-        <div class="signal-card__label">Current Areas</div>
-        <div class="signal-card__items">
-          <span>Random Forest Research</span>
-          <span>Forecasting & Backtesting</span>
-          <span>Statistical Tooling</span>
-        </div>
-      </div>
+<section class="shell hero" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> Vienna, Austria</p>
+    <h1 id="home-title">Markus Gruber<span class="accent">.</span></h1>
+    <p class="hero-role">Quantitative modelling &amp; systematic trading</p>
+    <p class="hero-intro">I work on credit risk models at Raiffeisen Bank International and lead the Algorithmic Trading Division at WUTIS. My research spans statistical learning, market time series and portfolio optimisation.</p>
+    <div class="hero-links">
+      <a class="button button-primary" href="#research">Explore my research <span aria-hidden="true">↓</span></a>
+      <a class="button button-secondary" href="mailto:markus.gruber@tuval.at">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+  <figure class="portrait">
+    <img src="{{ '/assets/image/portrait-web.jpg' | relative_url }}" alt="Markus Gruber" width="857" height="1200" fetchpriority="high">
+    <figcaption><span>Markus Gruber</span><span>Vienna, AT</span></figcaption>
+  </figure>
+</section>
+<section class="shell affiliation" aria-label="Current roles and education">
+  <div><p>Professional</p><strong>Raiffeisen Bank International</strong><span>Quantitative Credit Risk Analyst</span></div>
+  <div><p>Research &amp; leadership</p><strong>WUTIS</strong><span>Head of Algorithmic Trading · 20 members</span></div>
+  <div><p>Education</p><strong>TU Wien</strong><span>MSc Statistics and Mathematics in Economics</span></div>
 </section>
 
-<section class="section-shell section-block" id="work">
-  <div class="section-heading reveal">
-    <div class="eyebrow">Selected Work</div>
-    <h2>Projects shaped by modeling depth, implementation discipline, and finance context.</h2>
-    <p>Featured work spans thesis research, algorithmic trading initiatives, and applied statistical systems built for real constraints rather than toy settings.</p>
+<section id="research" class="shell section">
+  <div class="section-header">
+    <div><p class="eyebrow">Research</p><h2>Selected projects<span class="accent">.</span></h2></div>
+    <p>Research questions, implementations and empirical results.<br class="desktop-break"> Each project links to its original source material.</p>
   </div>
-
+  {% assign projects = site.pages | where: "layout", "research" | sort: "order" %}
   <div class="project-grid">
-    <a class="project-card project-card--featured reveal" href="{{ '/masterthesis' | relative_url }}">
-      <div class="project-card__media project-card__media--thesis"></div>
-      <div class="project-card__body">
-        <div class="project-card__meta">Research · Credit Risk</div>
-        <h3>Random Forest Extensions for Credit Risk Modeling</h3>
-        <p>Master thesis focused on improving random forest behavior through sampling, feature handling, and voting modifications under explainability constraints.</p>
-        <ul class="project-card__tags">
-          <li>R</li>
-          <li>Random Forests</li>
-          <li>Risk Modeling</li>
-          <li>Research</li>
-        </ul>
+    {% for project in projects %}
+    <a class="project-card" href="{{ project.url | relative_url }}">
+      <div class="card-chart"><img src="{{ project.thumbnail | relative_url }}" alt="{{ project.thumbnail_alt }}" loading="lazy"></div>
+      <div class="project-copy">
+        <p class="project-meta">{{ project.project_type }} <span class="sep">/</span> {{ project.year }}</p>
+        <h3>{{ project.card_title | default: project.title }} <span aria-hidden="true" class="project-arrow">↗</span></h3>
+        <p class="card-summary">{{ project.card_summary }}</p>
+        <ul class="tags">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
       </div>
     </a>
-
-    <a class="project-card reveal" href="{{ '/wutis1' | relative_url }}">
-      <div class="project-card__media project-card__media--wutis">
-        <img src="{{ '/assets/image/cropped-WUTIS-Logo_NEW.png' | relative_url }}" alt="WUTIS logo">
-      </div>
-      <div class="project-card__body">
-        <div class="project-card__meta">Systematic Trading · WUTIS</div>
-        <h3>Algorithmic Trading Research and Prototype Development</h3>
-        <p>Rule-based market research, backtesting logic, and research workflows developed inside WUTIS' algorithmic trading division.</p>
-        <ul class="project-card__tags">
-          <li>Backtesting</li>
-          <li>Signal Research</li>
-          <li>Python</li>
-          <li>R</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="project-card reveal" href="{{ '/wutis2' | relative_url }}">
-      <div class="project-card__media project-card__media--lab"></div>
-      <div class="project-card__body">
-        <div class="project-card__meta">Tooling · Research Stack</div>
-        <h3>Forecasting, Analytics, and Quant Workflow Infrastructure</h3>
-        <p>Supporting project space for data pipelines, experimentation structure, and reusable analytics components across finance-oriented work.</p>
-        <ul class="project-card__tags">
-          <li>Forecasting</li>
-          <li>Data Engineering</li>
-          <li>Experimentation</li>
-        </ul>
-      </div>
-    </a>
+    {% endfor %}
   </div>
 </section>
 
-<section class="section-shell section-block profile-section" id="about">
-  <div class="section-heading reveal">
-    <div class="eyebrow">Profile</div>
-    <h2>A quantitative profile built at the intersection of research and implementation.</h2>
+<section id="experience" class="shell section experience-section">
+  <div class="section-header">
+    <div><p class="eyebrow">Background</p><h2>Experience &amp; education<span class="accent">.</span></h2></div>
+    <p>Quantitative modelling in banking, academic research and student-led systematic trading.</p>
   </div>
-
-  <div class="profile-grid">
-    <div class="profile-copy reveal">
-      <p>
-        Markus Gruber is completing an MSc in Statistics and Mathematics in Economics at TU Wien, with a working focus on predictive modeling,
-        machine learning, and finance-related applications where model behavior needs to be both effective and defensible.
-      </p>
-      <p>
-        The work spans formal research, professional credit risk analysis, and project-based exploration through WUTIS. Across these settings,
-        the emphasis remains consistent: translate quantitative ideas into usable systems with clear assumptions, measurable performance, and sound implementation.
-      </p>
-    </div>
-
-    <div class="fact-panel reveal">
-      <div class="fact-panel__item">
-        <span class="fact-panel__label">Base</span>
-        <strong>Vienna, Austria</strong>
-      </div>
-      <div class="fact-panel__item">
-        <span class="fact-panel__label">Current Track</span>
-        <strong>MSc Statistics & Mathematics in Economics</strong>
-      </div>
-      <div class="fact-panel__item">
-        <span class="fact-panel__label">Core Domains</span>
-        <strong>Credit risk, statistical learning, systematic trading</strong>
-      </div>
-      <div class="fact-panel__item">
-        <span class="fact-panel__label">Collaboration Areas</span>
-        <strong>Research support, model prototyping, analytics tooling</strong>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section-shell section-block" id="focus">
-  <div class="section-heading reveal">
-    <div class="eyebrow">Technical Focus</div>
-    <h2>Capabilities organized around modeling, systems, and decision context.</h2>
-  </div>
-
-  <div class="capability-grid">
-    <article class="capability-card reveal">
-      <h3>Statistics & Modeling</h3>
-      <p>Predictive modeling, sampling design, feature handling, model diagnostics, and methods shaped by noisy real-world data.</p>
-      <ul>
-        <li>Classification and risk scoring</li>
-        <li>Model evaluation under constraints</li>
-        <li>Interpretability-aware design</li>
-      </ul>
-    </article>
-
-    <article class="capability-card reveal">
-      <h3>Machine Learning</h3>
-      <p>Applied ML with an emphasis on method selection, experimental rigor, and implementation detail rather than generic benchmarking.</p>
-      <ul>
-        <li>Random forests and ensemble methods</li>
-        <li>Feature engineering workflows</li>
-        <li>Structured experimentation</li>
-      </ul>
-    </article>
-
-    <article class="capability-card reveal">
-      <h3>Quantitative Finance</h3>
-      <p>Finance-facing analysis built around risk, signal logic, and systemized decision rules that can be tested and refined.</p>
-      <ul>
-        <li>Credit risk applications</li>
-        <li>Systematic trading research</li>
-        <li>Backtesting and performance review</li>
-      </ul>
-    </article>
-
-    <article class="capability-card reveal">
-      <h3>R / Python / Data Tooling</h3>
-      <p>Implementation work from analysis notebooks to reusable project structure, data handling, and reporting workflows.</p>
-      <ul>
-        <li>R, Python, SQL-oriented workflows</li>
-        <li>Research notebooks and scripts</li>
-        <li>Reproducible analytics pipelines</li>
-      </ul>
-    </article>
-  </div>
-</section>
-
-<section class="section-shell section-block" id="timeline">
-  <div class="section-heading reveal">
-    <div class="eyebrow">Milestones</div>
-    <h2>A compact view of the current trajectory.</h2>
-  </div>
-
-  <div class="timeline reveal">
-    <div class="timeline__item">
-      <span class="timeline__year">TU Wien</span>
-      <p>MSc in Statistics and Mathematics in Economics with emphasis on quantitative methods and applied modeling.</p>
-    </div>
-    <div class="timeline__item">
-      <span class="timeline__year">RBI</span>
-      <p>Quantitative Analyst role focused on credit risk management and model work inside regulatory and practical constraints.</p>
-    </div>
-    <div class="timeline__item">
-      <span class="timeline__year">WUTIS</span>
-      <p>Algorithmic trading division member contributing to research, implementation, and systematic strategy development.</p>
-    </div>
-    <div class="timeline__item">
-      <span class="timeline__year">Thesis</span>
-      <p>Research program centered on improving random forest modeling for credit risk prediction.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section-shell section-block contact-section" id="contact">
-  <div class="contact-panel reveal">
+  <div class="experience-grid">
     <div>
-      <div class="eyebrow">Contact</div>
-      <h2>Open to technical conversations, research collaboration, and serious project work.</h2>
-      <p>If the overlap is quantitative research, modeling, or finance-oriented systems, reach out directly.</p>
+      <h3 class="column-heading">Experience</h3>
+      <article class="experience-item">
+        <div class="experience-date">Sep 2024 – Present</div>
+        <h4>Quantitative Credit Risk Analyst</h4>
+        <p class="institution">Raiffeisen Bank International AG</p>
+        <p>Portfolio model calibration and monitoring, statistical methods and the production integration of rating engines for reproducible portfolio-wide calculations.</p>
+      </article>
+      <article class="experience-item">
+        <div class="experience-date">Jul 2026 – Present</div>
+        <h4>Head of Algorithmic Trading</h4>
+        <p class="institution"><a href="{{ '/wutis1.html' | relative_url }}">WUTIS</a></p>
+        <p>Lead a division of 20 members across several teams, overseeing systematic trading research, technical projects and recruitment.</p>
+        <p class="previous">Previously Senior Associate, Fellow Analyst and Analyst (Mar 2025 – Jun 2026).</p>
+      </article>
+      <article class="experience-item">
+        <div class="experience-date">Sep 2021 – Sep 2024</div>
+        <h4>Quantitative Credit Risk Student Support</h4>
+        <p class="institution">Raiffeisen Bank International AG</p>
+        <p>Migrated recurring analytical workflows from Excel and SAS to reproducible R and SQL processes.</p>
+      </article>
     </div>
-
-    <div class="contact-panel__links">
-      <a href="mailto:markus.gruber@tuval.at">markus.gruber@tuval.at</a>
-      <a href="https://github.com/SukramReburg" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/markus-gruber-0a49a575/" target="_blank" rel="noreferrer">LinkedIn</a>
+    <div>
+      <h3 class="column-heading">Education</h3>
+      <article class="experience-item">
+        <div class="experience-date">Oct 2022 – Jan 2025</div>
+        <h4>MSc Statistics and Mathematics in Economics</h4>
+        <p class="institution">TU Wien · Grade average 1.6 (1 is best)</p>
+        <p>Statistical theory and machine learning, econometrics, operations research, dynamical systems and macroeconomics.</p>
+        <a class="text-link" href="{{ '/masterthesis.html' | relative_url }}">Master’s thesis <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="experience-item">
+        <div class="experience-date">Oct 2018 – Sep 2022</div>
+        <h4>BSc Statistics and Mathematics in Economics</h4>
+        <p class="institution">TU Wien</p>
+        <p>Theoretical mathematics and operations research.</p>
+      </article>
+      <div class="skill-block">
+        <h3 class="column-heading">Technical skills</h3>
+        <dl>
+          <dt>Programming</dt><dd>Python, R, SQL, Git, LaTeX</dd>
+          <dt>Methods</dt><dd>Statistical modelling, machine learning, time series analysis, backtesting, portfolio optimisation</dd>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="section-shell site-footer">
-  <p>© {{ "now" | date: "%Y" }} Markus Gruber. Built with Jekyll and deployed on GitHub Pages.</p>
-</footer>
+<section id="contact" class="shell section contact">
+  <p class="eyebrow">Contact</p>
+  <h2>Let’s talk research<span class="accent">.</span></h2>
+  <p>Vienna, Austria</p>
+  <div class="contact-links">
+    <a href="mailto:markus.gruber@tuval.at">markus.gruber@tuval.at <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/SukramReburg">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/markus-gruber-0a49a575/">LinkedIn <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

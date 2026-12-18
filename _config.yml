@@ -1,9 +1,15 @@
 title: Markus Gruber
-description: Personal homepage
+description: Quantitative research, systematic trading and statistical modelling in Vienna.
 url: "https://SukramReburg.github.io"
-
+lang: en
 markdown: kramdown
 kramdown:
   input: GFM
-
-# Keep it simple; GitHub Pages supports Jekyll out of the box.
+exclude:
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle
+  - .github

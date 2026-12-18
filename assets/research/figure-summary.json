@@ -1,0 +1,80 @@
+{
+  "factor": {
+    "start": "2016-01-31",
+    "end": "2025-07-31",
+    "observations": 307,
+    "months": 114,
+    "average_turnover": 0.017105263157894735,
+    "regime_params": {
+      "macro_type": "trend",
+      "high_risk_th": "0",
+      "nudge_val": "0",
+      "nudge_mom": "0",
+      "hi_Value": "0.05",
+      "hi_Quality": "0.35",
+      "hi_MinVol": "0.6",
+      "lo_Value": "0.7",
+      "lo_Quality": "0.25",
+      "lo_MinVol": "0.05",
+      "Sharpe": "-3.03692785352614"
+    },
+    "results": {
+      "Regime allocation": {
+        "total_return": 1.893277300270999,
+        "cagr": 0.11832330332602248,
+        "volatility": 0.15919735378265445,
+        "max_drawdown": -0.24994229174488514
+      },
+      "Equal-weight styles": {
+        "total_return": 1.9452760639357223,
+        "cagr": 0.1204221476669669,
+        "volatility": 0.14423430928176192,
+        "max_drawdown": -0.23703363501145724
+      },
+      "MSCI USA": {
+        "total_return": 2.6928089580960903,
+        "cagr": 0.14741830159297242,
+        "volatility": 0.15589334068259347,
+        "max_drawdown": -0.2507501101544596
+      }
+    }
+  },
+  "crnn": {
+    "n_archived": 142825,
+    "n_contiguous": 130173,
+    "model_mae_contiguous": 0.03608664209593053,
+    "persistence_mae_contiguous": 0.0011633243596564473,
+    "correlation": 0.64562988610073,
+    "forecast_excerpt_date": "2024-10-03",
+    "matched_fills": 56098,
+    "pnl_gross": 31017.113432937895,
+    "trade_log_days": 100
+  },
+  "quantum": {
+    "forecast_count": 66,
+    "assets": [
+      "ACWI",
+      "AMZN",
+      "BNDX",
+      "GLD",
+      "IBM",
+      "IONQ",
+      "MSFT",
+      "NVDA",
+      "QBTS",
+      "QUBT",
+      "RGTI",
+      "USO"
+    ],
+    "selection_size": 4,
+    "feasible_count": 495,
+    "best_example": [
+      "AMZN",
+      "IONQ",
+      "NVDA",
+      "QUBT"
+    ],
+    "min_variance": 0.0007776609059111458,
+    "max_multiple": 15.73372293337685
+  }
+}

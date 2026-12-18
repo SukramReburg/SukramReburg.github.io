@@ -1,0 +1,52 @@
+---
+layout: default
+---
+<div class="shell research-shell">
+  <a class="back-link" href="{{ '/' | relative_url }}#research"><span aria-hidden="true">←</span> All research</a>
+  <header class="research-hero">
+    <p class="project-meta"><span class="dot"></span>{{ page.project_type }} <span class="sep">/</span> {{ page.year }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="research-deck">{{ page.description }}</p>
+    {% if page.tags %}
+    <ul class="tags">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    {% endif %}
+  </header>
+  <div class="research-layout">
+    <article class="research-article">
+      {{ content }}
+      <div class="article-end">
+        <a class="back-link" href="{{ '/' | relative_url }}#research"><span aria-hidden="true">←</span> Back to selected research</a>
+      </div>
+    </article>
+    <aside class="research-aside">
+      <div class="aside-block">
+        <h2>Project details</h2>
+        <dl>
+          <dt>Period</dt><dd>{{ page.year }}</dd>
+          <dt>Context</dt><dd>{{ page.context }}</dd>
+          <dt>Contribution</dt><dd>{{ page.contribution }}</dd>
+          <dt>Tools</dt><dd>{{ page.tools }}</dd>
+        </dl>
+      </div>
+      {% if page.resources %}
+      <div class="aside-block">
+        <h2>Sources &amp; materials</h2>
+        <ul class="resource-list">
+          {% for item in page.resources %}
+          {% assign first = item.url | slice: 0 %}
+          <li><a href="{% if first == '/' %}{{ item.url | relative_url }}{% else %}{{ item.url }}{% endif %}">{{ item.label }} <span aria-hidden="true">↗</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if page.sections %}
+      <div class="aside-block section-links">
+        <h2>On this page</h2>
+        <ul>
+          {% for item in page.sections %}<li><a href="#{{ item.id }}">{{ item.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
