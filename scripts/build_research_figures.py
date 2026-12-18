@@ -12,19 +12,20 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 
-INK = "#26362e"
-ACCENT = "#b34e34"
-GREEN = "#3e796a"
-SLATE = "#70808a"
-GOLD = "#a9854d"
-PAPER = "#ffffff"
-GRID = "#e7e5df"
+INK = "#f4f3ef"
+ACCENT = "#fa6b55"
+GREEN = "#72beaa"
+SLATE = "#a9afbc"
+GOLD = "#e9c074"
+PAPER = "#141416"
+GRID = "#343438"
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 10, "text.color": INK,
     "axes.labelcolor": INK, "axes.edgecolor": GRID, "axes.spines.top": False,
     "axes.spines.right": False, "axes.facecolor": PAPER, "figure.facecolor": PAPER,
     "grid.color": GRID, "xtick.color": SLATE, "ytick.color": SLATE,
-    "axes.titleweight": "bold", "legend.frameon": False, "savefig.facecolor": PAPER
+    "axes.titleweight": "bold", "axes.titlecolor": INK, "legend.frameon": False,
+    "legend.labelcolor": INK, "savefig.facecolor": PAPER
 })
 
 def save(fig, path):
@@ -156,16 +157,47 @@ def crnn(repos, output):
     metrics.update({"matched_fills":len(rows),"pnl_gross":float(cum[-1]),"trade_log_days":len(days)})
     return metrics
 
+def rebuild_covariances(forecasts, n_assets):
+    matrices = np.zeros((len(forecasts), n_assets, n_assets))
+    row, col = np.triu_indices(n_assets)
+    matrices[:, row, col] = forecasts
+    matrices[:, col, row] = forecasts
+    eigenvalues, eigenvectors = np.linalg.eigh(matrices)
+    regularized = np.maximum(eigenvalues, 1e-6)
+    return (eigenvectors * regularized[:, None, :]) @ eigenvectors.swapaxes(1, 2)
+
+
+def long_only_minimum_variance(covariances):
+    """Solve the small convex simplex problem by enumerating active sets."""
+    periods, n_assets, _ = covariances.shape
+    best_variance = np.full(periods, np.inf)
+    best_weights = np.zeros((periods, n_assets))
+    for size in range(1, n_assets + 1):
+        for support in itertools.combinations(range(n_assets), size):
+            submatrix = covariances[:, support, :][:, :, support]
+            unnormalized = np.linalg.solve(submatrix, np.ones((periods, size, 1)))[..., 0]
+            denominator = unnormalized.sum(axis=1)
+            candidates = unnormalized / denominator[:, None]
+            variance = 1 / denominator
+            feasible = np.all(candidates >= -1e-10, axis=1)
+            better = feasible & (variance < best_variance)
+            best_variance[better] = variance[better]
+            best_weights[better] = 0
+            best_weights[np.ix_(np.flatnonzero(better), support)] = candidates[better]
+    best_weights = np.maximum(best_weights, 0)
+    best_weights /= best_weights.sum(axis=1, keepdims=True)
+    attained = np.einsum("ti,tij,tj->t", best_weights, covariances, best_weights)
+    assert np.allclose(attained, best_variance, rtol=1e-7, atol=1e-10)
+    return best_weights
+
 def quantum(repos,output):
     root=repos/"wutis_quantum_to_quantum"
     data=np.load(root/"Optimizer/prediction data/qnn_cov_pca_hybrid_rxrz_predictions.npz")
     forecasts=data["Y_pred_test"]
     names=sorted(row["ticker"] for row in read_csv(root/"source/assets.csv"))
     n=len(names); k=4
-    matrix=np.zeros((n,n)); i,j=np.triu_indices(n)
-    matrix[i,j]=forecasts[0];matrix[j,i]=forecasts[0]
-    eigenvalues,eigenvectors=np.linalg.eigh(matrix)
-    covariance=eigenvectors@np.diag(np.maximum(eigenvalues,1e-6))@eigenvectors.T
+    covariances = rebuild_covariances(forecasts, n)
+    covariance = covariances[0]
     # Fixed cardinality, equal weights. Enumerate feasible selections for this new illustration.
     choices=list(itertools.combinations(range(n),k))
     risks=np.array([covariance[np.ix_(c,c)].sum()/k**2 for c in choices])
@@ -179,8 +211,23 @@ def quantum(repos,output):
     ax.set_ylabel("Variance / minimum variance")
     ax.grid(axis="y")
     save(fig,output/"quantum-choices.png")
+    # Reconstruct the original long-only minimum-variance allocation from the saved forecasts.
+    weights = long_only_minimum_variance(covariances)
+    top_indices = weights.mean(axis=0).argsort()[::-1][:5]
+    fig, ax = plt.subplots(figsize=(8.8, 3.8), layout="constrained")
+    forecast_index = np.arange(1, len(forecasts) + 1)
+    for index, color in zip(top_indices, [ACCENT, GREEN, GOLD, SLATE, "#b8a2e8"]):
+        ax.plot(forecast_index, 100 * weights[:, index], color=color, lw=1.5, label=names[index])
+    ax.set_xlabel("Weekly forecast index")
+    ax.set_ylabel("Allocation weight")
+    ax.yaxis.set_major_formatter(lambda value, _: f"{value:.0f}%")
+    ax.set_xlim(1, len(forecasts))
+    ax.set_ylim(bottom=0)
+    ax.grid(axis="y")
+    ax.legend(loc="upper center", ncol=5, fontsize=9)
+    save(fig, output / "quantum-weights.png")
     return {"forecast_count":len(forecasts),"assets":names,"selection_size":k,"feasible_count":len(choices),
-            "best_example":best,"min_variance":float(risks.min()),"max_multiple":float(risks.max()/risks.min())}
+            "best_example":best,"top_continuous_assets":[names[i] for i in top_indices],"min_variance":float(risks.min()),"max_multiple":float(risks.max()/risks.min())}
 
 def thesis(output):
     fig,(a,b)=plt.subplots(1,2,figsize=(8.8,3.55),layout="constrained",width_ratios=[1,1])

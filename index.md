@@ -7,10 +7,10 @@ description: Markus Gruber, quantitative credit risk analyst and Head of Algorit
   <div class="hero-copy">
     <p class="eyebrow"><span class="dot"></span> Vienna, Austria</p>
     <h1 id="home-title">Markus Gruber<span class="accent">.</span></h1>
-    <p class="hero-role">Quantitative modelling &amp; systematic trading</p>
+    <p class="hero-role">Quantitative modelling &amp; <em>systematic trading</em></p>
     <p class="hero-intro">I work on credit risk models at Raiffeisen Bank International and lead the Algorithmic Trading Division at WUTIS. My research spans statistical learning, market time series and portfolio optimisation.</p>
     <div class="hero-links">
-      <a class="button button-primary" href="#research">Explore my research <span aria-hidden="true">↓</span></a>
+      <a class="button button-primary" href="{{ '/research/' | relative_url }}">Explore my research <span aria-hidden="true">↗</span></a>
       <a class="button button-secondary" href="mailto:markus.gruber@tuval.at">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -25,27 +25,27 @@ description: Markus Gruber, quantitative credit risk analyst and Head of Algorit
   <div><p>Education</p><strong>TU Wien</strong><span>MSc Statistics and Mathematics in Economics</span></div>
 </section>
 
-<section id="research" class="shell section">
-  <div class="section-header">
+<section id="research" class="shell section research-compact">
+  <div class="section-header compact-heading">
     <div><p class="eyebrow">Research</p><h2>Selected projects<span class="accent">.</span></h2></div>
-    <p>Research questions, implementations and empirical results.<br class="desktop-break"> Each project links to its original source material.</p>
+    <a class="overview-link" href="{{ '/research/' | relative_url }}">View all research <span aria-hidden="true">↗</span></a>
   </div>
   {% assign projects = site.pages | where: "layout", "research" | sort: "order" %}
-  <div class="project-grid">
+  <ul class="project-list">
     {% for project in projects %}
-    <a class="project-card" href="{{ project.url | relative_url }}">
-      <div class="card-chart"><img src="{{ project.thumbnail | relative_url }}" alt="{{ project.thumbnail_alt }}" loading="lazy"></div>
-      <div class="project-copy">
-        <p class="project-meta">{{ project.project_type }} <span class="sep">/</span> {{ project.year }}</p>
-        <h3>{{ project.card_title | default: project.title }} <span aria-hidden="true" class="project-arrow">↗</span></h3>
-        <p class="card-summary">{{ project.card_summary }}</p>
-        <ul class="tags">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
-      </div>
-    </a>
+    <li>
+      <a href="{{ project.url | relative_url }}">
+        <div>
+          <p class="project-meta">{{ project.project_type }} <span class="sep">/</span> {{ project.year }}</p>
+          <h3>{{ project.card_title | default: project.title }}</h3>
+          <p class="project-summary">{{ project.short_summary }}</p>
+        </div>
+        <span class="project-list-link">View project <span aria-hidden="true">↗</span></span>
+      </a>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 </section>
-
 <section id="experience" class="shell section experience-section">
   <div class="section-header">
     <div><p class="eyebrow">Background</p><h2>Experience &amp; education<span class="accent">.</span></h2></div>
