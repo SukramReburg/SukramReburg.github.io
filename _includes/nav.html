@@ -1,11 +1,20 @@
+{% assign projects = site.pages | where: "layout", "research" | sort: "order" %}
 <header class="site-header">
   <div class="shell nav-inner">
-    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Markus Gruber, homepage">
-      <span class="monogram" aria-hidden="true">mg<span>.</span></span>
-      <span>Markus Gruber</span>
-    </a>
-    <nav aria-label="Primary">
-      <a href="{{ '/' | relative_url }}#research">Research</a>
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Markus Gruber, homepage">Markus Gruber</a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" hidden>
+      <span></span><span></span>
+    </button>
+    <nav id="primary-navigation" aria-label="Primary">
+      <details class="research-menu">
+        <summary>Research <span class="chevron" aria-hidden="true"></span></summary>
+        <div class="research-dropdown">
+          <a class="dropdown-overview" href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>All research <span aria-hidden="true">↗</span></a>
+          {% for project in projects %}
+          <a href="{{ project.url | relative_url }}"{% if page.url == project.url %} aria-current="page"{% endif %}>{{ project.card_title | default: project.title }} <span aria-hidden="true">↗</span></a>
+          {% endfor %}
+        </div>
+      </details>
       <a href="{{ '/' | relative_url }}#experience">Experience</a>
       <a href="{{ '/' | relative_url }}#contact">Contact</a>
       <a class="nav-github" href="https://github.com/SukramReburg">GitHub <span aria-hidden="true">↗</span></a>

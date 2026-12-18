@@ -74,6 +74,13 @@
       "NVDA",
       "QUBT"
     ],
+    "top_continuous_assets": [
+      "QUBT",
+      "IONQ",
+      "GLD",
+      "MSFT",
+      "AMZN"
+    ],
     "min_variance": 0.0007776609059111458,
     "max_multiple": 15.73372293337685
   }

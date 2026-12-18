@@ -5,6 +5,7 @@ title: Macro-based factor rotation
 card_title: Factor rotation model
 description: A monthly allocation framework for US equity style indices using macroeconomic conditions, relative momentum and valuation.
 card_summary: Rotating between value, quality and minimum volatility using a principal-component risk indicator and alternative weighting rules.
+short_summary: Macro signals and equity style allocation.
 project_type: Portfolio research
 year: "2025"
 context: Independent research prototype

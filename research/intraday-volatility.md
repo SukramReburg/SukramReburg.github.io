@@ -5,6 +5,7 @@ title: Intraday volatility forecasting
 card_title: Intraday volatility · CNN–GRU
 description: A convolutional recurrent neural network for forecasting short-horizon equity volatility and investigating trading signals for a volatility-linked ETF.
 card_summary: Minute-level SPY and VIXY data, convolutional feature extraction, recurrent forecasting and simulated signal execution.
+short_summary: Minute-level forecasts and trading signals.
 project_type: WUTIS · Systematic trading
 year: "2025"
 context: WUTIS summer semester project

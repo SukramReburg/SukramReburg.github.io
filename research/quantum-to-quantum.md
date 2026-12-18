@@ -4,6 +4,7 @@ order: 3
 title: Quantum to Quantum
 description: Research into binary portfolio selection and quadratic unconstrained binary optimisation (QUBO) for quantum annealing.
 card_summary: A study of discrete minimum-variance portfolio construction, including a classical convex prototype and the path towards a QUBO formulation.
+short_summary: Binary allocation and QUBO research.
 project_type: WUTIS · Portfolio optimisation
 year: "2025–26"
 context: WUTIS winter semester team project
@@ -70,8 +71,8 @@ In this example, the minimum-variance four-asset selection consists of AMZN, ION
 The team implemented a CVXPY-based long-only minimum-variance optimiser using weekly covariance forecasts and archived 66 test-window covariance vectors. Expected-return predictions were excluded from the final allocation objective because of their instability.
 
 <figure>
-  <img src="{{ '/assets/research/quantum-archived-weights.png' | relative_url }}" alt="Archived continuous optimiser weights for five selected assets across weekly rebalancing dates." loading="lazy">
-  <figcaption>Original team-project figure showing the time-varying weights of five assets in the continuous portfolio simulation. Source: repository, Optimizer/backtest results.</figcaption>
+  <img src="{{ '/assets/research/quantum-weights.png' | relative_url }}" alt="Reconstructed continuous optimiser weights for the five largest average holdings across the 66 archived weekly forecasts." loading="lazy">
+  <figcaption>Reconstructed long-only minimum-variance allocations for the five largest average holdings, using the same archived covariance forecasts and regularisation as the original prototype. The horizontal axis uses forecast sequence because the archive does not store the corresponding dates.</figcaption>
 </figure>
 
 The prototype produced shifting allocations and illustrated how different covariance forecasts influence portfolio construction. The original evaluation needs further work before drawing performance conclusions, including ensuring strictly separated rebalance holding periods, correct forecast-date alignment, turnover costs and a robust benchmark.

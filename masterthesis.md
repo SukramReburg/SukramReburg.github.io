@@ -5,6 +5,7 @@ title: Improving Random Forest models for predicting Credit Risk
 card_title: Random forests for credit risk
 description: My master’s thesis on modifying random forest classifiers for imbalanced credit risk data, with an emphasis on predictive performance and model complexity.
 card_summary: Adaptive sampling, alternative decision-tree split criteria, feature selection and ensemble-size optimisation implemented in the R randomForest framework.
+short_summary: Statistical learning and model complexity.
 project_type: MSc thesis
 year: "2024"
 context: TU Wien · Institute of Stochastics and Mathematical Methods in Economics
